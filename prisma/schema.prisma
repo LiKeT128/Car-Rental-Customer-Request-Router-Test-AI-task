@@ -1,0 +1,24 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model RequestLog {
+  id         String   @id @default(cuid())
+  customerId String
+  bookingId  String?
+  message    String
+  category   String   // EXTENSION | CANCELLATION | DAMAGE_REPORT | PRICE_INQUIRY | OTHER
+  confidence Float    @default(0)
+  priority   String   @default("STANDARD") // LOW | STANDARD | HIGH
+  action     String   // Description of routed action
+  aiResponse String   // Full AI JSON response stored as string
+  createdAt  DateTime @default(now())
+
+  @@index([customerId])
+  @@index([createdAt])
+}
